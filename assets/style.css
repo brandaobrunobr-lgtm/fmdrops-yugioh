@@ -320,3 +320,4 @@ a.tile{display:block;color:inherit;text-decoration:none}
 .gd-card:hover b{color:var(--gold2)}
 .gd-nav{margin:22px 0 8px}
 .gd-alert{border-left-color:var(--bad)}.gd-alert p{margin:6px 0}.gd-alert ol{margin:6px 0}
+.gd-path{font-size:17px;font-weight:700;color:var(--gold);letter-spacing:.3px}

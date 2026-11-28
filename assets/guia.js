@@ -31,11 +31,18 @@
     <ol class="gd-ul">
       <li>Vença <b>2 dos 5 Altos Magos</b> (Secmeton, Anubisius, Atenza, Martis e Kepura). <b>Não vença todos ainda.</b></li>
       <li>Volte à arena de duelos. O <b>Jono</b> avisa que os magos levaram a <b>Teana</b> e leva você até o santuário onde ela está.</li>
-      <li>Vença o <b>Labyrinth Mage</b> e atravesse o labirinto pelo caminho <b>direita, direita, esquerda, direita</b>. Errar uma curva faz você duelar de novo contra outro Labyrinth Mage.</li>
+      <li>Vença o <b>Labyrinth Mage</b> e atravesse o labirinto pelo caminho <b>direita, direita, esquerda, direita</b>. Errar uma curva faz você duelar de novo contra outro Labyrinth Mage (<a href="#/guia/31">veja o quadro do labirinto</a>).</li>
       <li>No fim do labirinto o <b>Seto 2nd</b> espera você. Ao vencê-lo, a Teana é libertada e ele também fica liberado no Duelo Livre.</li>
     </ol>
     <p class="small"><b>Atenção:</b> se você vencer os 5 Altos Magos antes de resgatar a Teana, o resgate pula direto para o final da história, sem o Seto 2nd. Aí ele só fica disponível no Duelo Livre depois de terminar o jogo e recomeçar a história.</p>
     <p class="small muted" style="margin:0">Segundo guias da comunidade; o Mod 13 não muda a história.</p></div>`;
+  const LAB = `<div class="note gd-alert" id="labirinto"><b>Como passar do labirinto do Labyrinth Mage</b>
+    <p>Depois do primeiro duelo contra o Labyrinth Mage, o labirinto pede que você escolha o caminho em cada bifurcação. Cada curva errada leva a <b>mais um duelo contra o Labyrinth Mage</b>, e é por isso que parece que o jogo "volta para o duelo".</p>
+    <p class="gd-path">➡️ direita &nbsp;→&nbsp; ➡️ direita &nbsp;→&nbsp; ⬅️ esquerda &nbsp;→&nbsp; ➡️ direita</p>
+    <p>Seguindo essa ordem, você enfrenta o Labyrinth Mage <b>uma vez só</b> e chega até o Seto 2nd e a Teana.</p>
+    <p class="small"><b>Para vencer o Labyrinth Mage:</b> o deck dele tem muitas armadilhas (Acid Trap Hole, Reverse Trap, Fake Trap), monstros de DEF alta e até <b>Gate Guardian</b> (3.750 ATK). Se ele tiver carta virada na fila de mágicas, ataque primeiro com um monstro mais fraco para gastar a armadilha. Veja a página dele no guia para as outras dicas.</p>
+    <p class="small muted" style="margin:0">Caminho segundo guias da comunidade (Yu-Gi-Oh! Wiki).</p></div>`;
+  const LAB_IDS = new Set([31, 32]);
   const SETO2_IDS = new Set([22, 24, 26, 28, 30, 31, 32]);   // Altos Magos, Labyrinth Mage e o próprio Seto 2nd
   const CAP_OF = {}; CAP.forEach((c, i) => c.ids.forEach(id => CAP_OF[id] = i));
   const ORDER = CAP.flatMap(c => c.ids);
@@ -161,7 +168,7 @@
       ${CAP.map((c, i) => `<section class="gd-cap"><h3><span class="gd-n">${i + 1}</span> ${F.esc(c.t)}</h3>
         <p class="muted">${c.txt}</p>
         <div class="dgrid">${c.ids.filter(id => F.DUEL[id]).map(id => `<a class="dtile" href="#/guia/${id}">${avatar(id)}<b>${F.esc(F.DUEL[id].n)}</b><span>${starsHtml(strength(id))}</span></a>`).join("")}</div>
-        ${c.ids.includes(32) ? SETO2 : ""}</section>`).join("")}`;
+        ${c.ids.includes(32) ? SETO2 + LAB : ""}</section>`).join("")}`;
   }
 
   function avatar(id, size) {
@@ -193,7 +200,7 @@
           <div class="kpi"><b>${fmt(A.maxAtk)}</b><span>ATK mais alto</span></div>
           <div class="kpi"><b>${Math.round(A.monShare * 100)}%</b><span>do deck são monstros</span></div></div></section>
 
-      ${SETO2_IDS.has(id) ? SETO2 : ""}
+      ${SETO2_IDS.has(id) ? SETO2 : ""}${LAB_IDS.has(id) ? LAB : ""}
       <div class="note"><b>Dicas</b><ul class="gd-ul">${tips(id).map(t => `<li>${t}</li>`).join("")}</ul>
         ${ci != null ? `<p class="small muted" style="margin:6px 0 0">${CAP[ci].txt}</p>` : ""}</div>
 
