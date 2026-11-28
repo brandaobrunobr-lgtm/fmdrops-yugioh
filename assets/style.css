@@ -300,3 +300,22 @@ a.tile{display:block;color:inherit;text-decoration:none}
 .fus-mat.tagged{border-color:#7a3fb8}
 .fus-pair{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .fus-pair .fus-plus{line-height:1}
+
+/* guia do jogo */
+.gd-cap{margin:18px 0}
+.gd-cap h3{display:flex;align-items:center;gap:8px;margin:0 0 4px}
+.gd-n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--bg);font-size:13px;font-weight:700}
+.gd-str{color:var(--gold);letter-spacing:1px;font-size:13px}.gd-str i{font-style:normal;color:var(--line)}
+.gd-tips .panel h3{margin-top:0}.gd-tips .panel p{margin:6px 0}
+.gd-ul{margin:6px 0 0;padding-left:20px}.gd-ul li{margin:4px 0}
+.gd-list{display:flex;flex-direction:column;gap:6px}
+.gd-li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gd-li.gd-col{flex-direction:column;align-items:stretch}.gd-li.gd-col p{margin:0 0 4px 46px}
+.gd-li.gd-have .gd-card b::after{content:" ✓";color:var(--good)}
+.gd-card{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--txt);min-width:0}
+.gd-card .thumb{width:38px;height:38px;flex:none}
+.gd-card span{display:flex;flex-direction:column;min-width:0}
+.gd-card b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gd-card em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.gd-card:hover b{color:var(--gold2)}
+.gd-nav{margin:22px 0 8px}

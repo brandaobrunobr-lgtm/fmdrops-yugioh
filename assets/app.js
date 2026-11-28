@@ -657,6 +657,7 @@
     if (!D.pools[S.ver]) S.ver = "mod13";
     window.FMD = { S, D, CARD, DUEL, render, route, toast, saveSets, esc, pad, img, EXTRA_VIEWS, STAR_PT, TYPE_PT, CAT_PT };
     if (window.FMFusions) window.FMFusions.init();
+    if (window.FMGuia) window.FMGuia.init();
     if (window.FMOnline) window.FMOnline.init();
     drawVer(); render(); privacyNotice();
   }).catch(() => { $("#app").innerHTML = `<div class="empty">Não foi possível carregar os dados. Se abriu o arquivo direto do disco, use um servidor local ou o GitHub Pages.</div>`; });
