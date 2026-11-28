@@ -3,6 +3,7 @@ Gera páginas estáticas (para o Google indexar) a partir de data/fm-data.json:
   cartas/<id>-<slug>.html   (722 páginas)
   cartas/index.html         (índice de todas as cartas)
   duelistas/<id>-<slug>.html (39 páginas) + duelistas/index.html
+  guia/index.html + guia/<id>-<slug>.html (guia do jogo; textos em data/guia.json)
   sitemap.xml, robots.txt e as meta tags de compartilhamento do index.html
 
 Uso (rode de dentro da pasta do site, depois de saber o endereço final):
@@ -34,6 +35,7 @@ one_in = lambda p: "1 em " + f"{round(2048 / p):,}".replace(",", ".")
 def slug(s): return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
 card_url = lambda c: f"cartas/{c['id']}-{slug(c['n'])}.html"
 duel_url = lambda d: f"duelistas/{d['id']}-{slug(d['n'])}.html"
+guia_url = lambda d: f"guia/{d['id']}-{slug(d['n'])}.html"
 
 # índices: drops por carta e por duelista, por versão
 DROPS = {v: {} for v in D["pools"]}
@@ -76,6 +78,8 @@ def page(rel_depth, title, desc, canon, og_img, body):
   <nav class="nav" aria-label="Menu principal">
     <a href="{up}cartas/index.html">Todas as cartas</a>
     <a href="{up}duelistas/index.html">Duelistas</a>
+    <a href="{up}guia/index.html">Guia</a>
+    <a href="{up}index.html#/fusoes">Fusões</a>
     <a href="{up}index.html#/farm">Farm</a>
     <a href="{up}index.html#/colecao">Coleção</a>
     <a href="{up}index.html#/ranking">🏆 Ranking</a>
@@ -88,7 +92,7 @@ def page(rel_depth, title, desc, canon, og_img, body):
 </main>
 <footer class="foot wrap">
   <p>Site de fãs, sem vínculo com a Konami. Yu-Gi-Oh! e Forbidden Memories são marcas da Konami. Dados extraídos do jogo; imagens via Yugipedia.</p>
-  <p><a href="{up}index.html">Abrir o app interativo</a> · <a href="{up}cartas/index.html">Índice de cartas</a> · <a href="{up}duelistas/index.html">Índice de duelistas</a> · <a href="{up}index.html#/privacidade">Privacidade e cookies</a> · <a href="{up}index.html#/sobre">Direitos autorais</a></p>
+  <p><a href="{up}index.html">Abrir o app interativo</a> · <a href="{up}cartas/index.html">Índice de cartas</a> · <a href="{up}duelistas/index.html">Índice de duelistas</a> · <a href="{up}guia/index.html">Guia do jogo</a> · <a href="{up}index.html#/privacidade">Privacidade e cookies</a> · <a href="{up}index.html#/sobre">Direitos autorais</a></p>
 </footer>
 </body>
 </html>
@@ -197,7 +201,8 @@ def duel_page(d):
 <a class="back" href="{up}duelistas/index.html">← Todos os duelistas</a>
 <section class="hero"><div class="row">{av(d, up).replace('width="38" height="38"', 'width="84" height="84" style="width:84px;height:84px"')}<div>
   <h1>{e(d['n'])}</h1><p class="muted small">{jump}</p>
-  <p><a class="btn primary" href="{up}index.html#/duelista/{d['id']}" style="text-decoration:none">Abrir no app interativo</a></p></div></div></section>
+  <p><a class="btn primary" href="{up}index.html#/duelista/{d['id']}" style="text-decoration:none">Abrir no app interativo</a>
+     <a class="btn" href="{up}{guia_url(d)}" style="text-decoration:none">Como vencer {e(d['n'])}</a></p></div></div></section>
 {''.join(sec)}"""
     return page(1, title, desc, duel_url(d), f"img/duelists/{d['k']}.jpg", body)
 
@@ -228,22 +233,195 @@ def duel_index():
                 "Os 39 duelistas do Yu-Gi-Oh! Forbidden Memories e a tabela de drops de cada um por rank (S/A-POW, S/A-TEC, B/C/D).",
                 "duelistas/index.html", "img/duelists/seto.jpg", body)
 
+
+# ---------- guia do jogo (mesma análise de assets/guia.js; textos em data/guia.json) ----------
+G = json.load(open(os.path.join(ROOT, "data", "guia.json"), encoding="utf-8"))
+BEATS = {"Sun": "Moon", "Moon": "Venus", "Venus": "Mercury", "Mercury": "Sun", "Mars": "Jupiter", "Jupiter": "Saturn",
+         "Saturn": "Uranus", "Uranus": "Pluto", "Pluto": "Neptune", "Neptune": "Mars"}
+BEATEN_BY = {b: a for a, b in BEATS.items()}
+CAP_OF = {i: n for n, c in enumerate(G["capitulos"]) for i in c["ids"]}
+ORDER = [i for c in G["capitulos"] for i in c["ids"]]
+KEY = set(G["cartas_chave"])
+num = lambda n: f"{round(n):,}".replace(",", ".")
+pc0 = lambda w: round(w / 2048 * 100)
+pc1 = lambda p: f"{p / 2048 * 100:.1f}".replace(".", ",") + "%"
+def stars_html(n): return f'<span class="gd-str" aria-label="força {n} de 5">{"★" * n}<i>{"★" * (5 - n)}</i></span>'
+def copies(p):
+    v = 40 * p / 2048
+    return f"{v:.1f}".replace(".", ",") if v >= 0.1 else "&lt;0,1"
+def worth(c):
+    k = CARD[c]
+    return (k.get("a") or 0) if k["c"] in ("monster", "ritual") else (3000 if c in KEY else 0)
+
+def g_links(h, up):
+    h = re.sub(r"\{guia:(\d+)\}", lambda m: up + guia_url(DUEL[int(m.group(1))]), h)
+    h = h.replace("{guia}", up + "guia/index.html")
+    h = re.sub(r"\{app:([a-z/0-9]+)\}", lambda m: {"duelistas": up + "duelistas/index.html"}.get(m.group(1), up + "index.html#/" + m.group(1)), h)
+    return h.replace("{campos}", "<br>".join(f"<b>{e(CARD[int(c)]['n'])}</b>: {', '.join(TYPE.get(t, t) for t in ts)}" for c, ts in G["campos"].items()))
+def g_box(k, up):
+    q = G["quadros"][k]
+    return f'<div class="note gd-alert" id="{k}"><b>{e(q["titulo"])}</b>{g_links(q["html"], up)}</div>'
+
+def analyze(did, ver="mod13"):
+    P = D["pools"][ver].get(str(did), {})
+    mons, spells, types, stars = [], [], {}, {}
+    monw = atkw = 0
+    for cid, p in P.get("Deck", []):
+        c = CARD.get(cid)
+        if not c: continue
+        if c["c"] == "monster":
+            mons.append((cid, p)); monw += p; atkw += p * (c.get("a") or 0)
+            types[c["t"]] = types.get(c["t"], 0) + p
+            for g in c.get("g") or []: stars[g] = stars.get(g, 0) + p / (len(c["g"]) or 1)
+        else:
+            spells.append((cid, p))
+    strong = sorted([x for x in mons if (CARD[x[0]].get("a") or 0) >= 1500], key=lambda x: (-CARD[x[0]]["a"], -x[1]))
+    tl = sorted(types.items(), key=lambda x: -x[1]); sl = sorted(stars.items(), key=lambda x: -x[1])
+    score = {}
+    for st, w in sl:
+        b = BEATEN_BY.get(st)
+        if b: score[b] = score.get(b, 0) + w
+    return dict(P=P, mons=mons, spells=spells, avg=atkw / monw if monw else 0, strong=strong,
+                strong_share=sum(p for _, p in strong) / 2048, types=tl, stars=sl,
+                best=sorted(score.items(), key=lambda x: -x[1]), fields=[x for x in spells if str(x[0]) in G["campos"]],
+                mon_share=monw / 2048, max_atk=max([CARD[c].get("a") or 0 for c, _ in mons] or [0]))
+AN = {d["id"]: analyze(d["id"]) for d in D["duelists"]}
+_avgs = sorted(a["avg"] for a in AN.values())
+def strength(did):
+    pos = _avgs.index(AN[did]["avg"]) / max(1, len(_avgs) - 1)
+    return max(1, min(5, 1 + int(pos * 5)))
+
+def tips(did):
+    A, out = AN[did], []
+    if A["best"]:
+        st = A["best"][0][0]
+        out.append(f"Escolha a estrela <b>{STAR[st]}</b> nos seus monstros quando puder: ela vence <b>{STAR[BEATS[st]]}</b>, a estrela mais comum no deck dele, e dá +500 de ATK/DEF na batalha.")
+    if A["types"]:
+        out.append("O deck é de maioria " + " e ".join(f"{TYPE.get(t, t)} ({pc0(w)}%)" for t, w in A["types"][:2]) + ".")
+    for c, _ in A["fields"]:
+        out.append(f"Usa o campo <b>{e(CARD[c]['n'])}</b>, que fortalece {', '.join(TYPE.get(t, t) for t in G['campos'][str(c)])}. Se você tiver um campo, jogue o seu por cima do dele.")
+    if A["max_atk"] >= 2500:
+        out.append(f"Pode descer monstros de até <b>{num(A['max_atk'])} ATK</b>. Leve fusões ou equipamentos que passem desse valor, ou mágicas de remoção.")
+    elif A["max_atk"]:
+        out.append(f"O monstro mais forte dele tem <b>{num(A['max_atk'])} ATK</b>. Um monstro ou fusão acima disso já domina o duelo.")
+    if A["strong_share"] < 0.15: out.append("Quase todo o deck é de monstros fracos: ataque rápido e com força para tirar rank S/A-POW.")
+    if A["mon_share"] < 0.7: out.append(f"Cerca de {round((1 - A['mon_share']) * 100)}% do deck são mágicas, equipamentos e armadilhas. Espere surpresas.")
+    return out
+
+def g_av(d, up, size=84):
+    b = f"<em>{e(d['b'])}</em>" if d["b"] else ""
+    return f'<span class="av" style="width:{size}px"><img src="{up}img/duelists/{d["k"]}.jpg" alt="" loading="lazy" width="{size}" height="{size}" style="width:{size}px;height:{size}px">{b}</span>'
+def g_mini(cid, up):
+    c = CARD[cid]
+    sub = f"ATK {num(c['a'])} / DEF {num(c['d'])}" if c["c"] == "monster" else CAT[c["c"]]
+    return (f'<a class="gd-card" href="{up}{card_url(c)}"><img class="thumb" src="{up}img/cards/{cid}.jpg" alt="" loading="lazy" width="38" height="38">'
+            f'<span><b>{e(c["n"])}</b><em>{e(sub)}</em></span></a>')
+
+def guia_page(d):
+    up, did = "../", d["id"]
+    A, ci = AN[did], CAP_OF.get(did)
+    pos = ORDER.index(did) if did in ORDER else -1
+    prev = DUEL.get(ORDER[pos - 1]) if pos > 0 else None
+    nxt = DUEL.get(ORDER[pos + 1]) if 0 <= pos < len(ORDER) - 1 else None
+    boxes = "".join(g_box(k, up) for k, q in G["quadros"].items() if did in q["ids"])
+    danger = sorted([x for x in A["spells"] if str(x[0]) in G["perigos"] or CARD[x[0]]["c"] in ("trap", "equip")], key=lambda x: -x[1])[:8]
+    if A["strong"]:
+        strong = '<div class="gd-list">' + "".join(
+            f'<div class="gd-li">{g_mini(c, up)}<span class="small muted" title="cópias esperadas num deck de 40">~{copies(p)}×</span></div>'
+            for c, p in A["strong"][:8]) + "</div>"
+    else:
+        strong = '<p class="muted">Nenhum monstro com 1.500 de ATK ou mais.</p>'
+    if danger:
+        dang = '<div class="gd-list">' + "".join(
+            f'<div class="gd-li gd-col">{g_mini(c, up)}<p class="small">{G["perigos"].get(str(c)) or (G["armadilha"] if CARD[c]["c"] == "trap" else G["equipamento"])} '
+            f'<span class="muted">(~{copies(p)}× no deck)</span></p></div>' for c, p in danger) + "</div>"
+    else:
+        dang = '<p class="muted">Ele quase não usa mágicas nem armadilhas perigosas.</p>'
+
+    def drops(ver):
+        P = D["pools"][ver].get(str(did), {})
+        cols = []
+        for pool in POOLS:
+            lst = [x for x in P.get(pool, []) if x[0] in CARD]
+            if not lst: continue
+            top = sorted(lst, key=lambda x: (-worth(x[0]), -x[1]))[:6]
+            cols.append(f'<div class="panel"><h4 style="margin:0 0 8px"><span class="rank {RANK[pool][1]}">{RANK[pool][0]}</span> <span class="small muted">{len(lst)} cartas</span></h4><div class="gd-list">'
+                        + "".join(f'<div class="gd-li">{g_mini(c, up)}<span class="pct">{pc1(p)}</span></div>' for c, p in top) + "</div></div>")
+        if not cols: return ""
+        return f'<h3 style="margin-top:14px">{VER[ver][0].upper() + VER[ver][1:]}</h3><div class="cols3">{"".join(cols)}</div>'
+
+    tl = " · ".join(f"{TYPE.get(t, t)} {pc0(w)}%" for t, w in A["types"][:5])
+    sl = " · ".join(f"{STAR[st]} {pc0(w)}%" for st, w in A["stars"][:5])
+    best = " ou ".join(STAR[st] for st, _ in A["best"][:2])
+    cap = f"Capítulo {ci + 1}: {e(G['capitulos'][ci]['t'])} · " if ci is not None else ""
+    title = G.get("titulos", {}).get(str(did)) or f"Como vencer {d['n']} no Yu-Gi-Oh! Forbidden Memories — guia e dicas"
+    desc = G.get("descricoes", {}).get(str(did)) or (
+        f"Guia para vencer {d['n']} no Forbidden Memories (Mod 13 e original): estrela guardiã certa, monstros mais fortes do deck dele "
+        f"(até {num(A['max_atk'])} ATK), cartas perigosas e o que vale farmar.")
+    tips_html = "".join(f"<li>{t}</li>" for t in tips(did))
+    captxt = f'<p class="small muted" style="margin:6px 0 0">{G["capitulos"][ci]["txt"]}</p>' if ci is not None else ""
+    best_html = f'<p class="small">Melhor estrela para os seus monstros: <b>{best}</b>.</p>' if best else ""
+    prev_html = f'<a class="btn" href="{up}{guia_url(prev)}">← {e(prev["n"])}</a>' if prev else ""
+    next_html = f'<a class="btn" href="{up}{guia_url(nxt)}">{e(nxt["n"])} →</a>' if nxt else ""
+    body = f"""
+<a class="back" href="{up}guia/index.html">← Guia do jogo</a>
+<section class="hero"><div class="row">{g_av(d, up)}<div><h1>Como vencer {e(d['n'])}</h1>
+  <p class="muted">{cap}força {stars_html(strength(did))}</p>
+  <p><a class="btn primary" href="{up}index.html#/guia/{did}" style="text-decoration:none">Abrir no app (marca as cartas que você já tem)</a></p></div></div>
+  <div class="kpis"><div class="kpi"><b>{num(A['avg'])}</b><span>ATK médio dos monstros</span></div>
+    <div class="kpi"><b>{num(A['max_atk'])}</b><span>ATK mais alto</span></div>
+    <div class="kpi"><b>{round(A['mon_share'] * 100)}%</b><span>do deck são monstros</span></div></div></section>
+{boxes}
+<div class="note"><b>Dicas</b><ul class="gd-ul">{tips_html}</ul>{captxt}</div>
+<div class="cols3">
+  <div class="panel"><h3>Monstros mais fortes do deck</h3>{strong}</div>
+  <div class="panel"><h3>Cuidado com</h3>{dang}</div>
+  <div class="panel"><h3>Tipos e estrelas do deck</h3><p class="small"><b>Tipos:</b> {tl}</p><p class="small"><b>Estrelas:</b> {sl}</p>{best_html}</div>
+</div>
+<p class="small muted">O deck dos duelistas é o mesmo no Mod 13 e no jogo original; só os drops mudam.</p>
+<h2 style="margin-top:22px">Vale farmar?</h2>
+<p class="small muted">As cartas mais fortes que {e(d['n'])} dropa em cada rank. A lista completa está em <a href="{up}{duel_url(d)}">{e(d['n'])} · drops</a>.</p>
+{drops('mod13')}{drops('original')}
+<div class="row gd-nav">{prev_html}<span style="flex:1"></span>{next_html}</div>"""
+    return page(1, title, desc, guia_url(d), f"img/duelists/{d['k']}.jpg", body)
+
+def guia_index():
+    up = "../"
+    gerais = "".join(f'<div class="panel"><h3>{e(g["t"])}</h3>{g_links(g["html"], up)}</div>' for g in G["gerais"])
+    caps = []
+    for n, c in enumerate(G["capitulos"]):
+        tiles = "".join(f'<a class="dtile" href="{up}{guia_url(DUEL[i])}">{g_av(DUEL[i], up)}<b>{e(DUEL[i]["n"])}</b><span>{stars_html(strength(i))}</span></a>'
+                        for i in c["ids"] if i in DUEL)
+        caps.append(f'<section class="gd-cap"><h3><span class="gd-n">{n + 1}</span> {e(c["t"])}</h3><p class="muted">{c["txt"]}</p>'
+                    f'<div class="dgrid">{tiles}</div>' + "".join(g_box(k, up) for k in c.get("quadros", [])) + "</section>")
+    body = f"""<section class="hero"><div><h1>Guia do Yu-Gi-Oh! Forbidden Memories</h1>
+<p class="muted">Detonado do Forbidden Memories (Mod 13 e original): o caminho da história e dicas para passar de cada duelista. No <a href="{up}index.html#/guia">app</a> o guia marca as cartas da sua coleção.</p></div></section>
+<h2>Dicas gerais</h2><div class="cols3 gd-tips">{gerais}</div>
+<h2 style="margin-top:22px">Caminho da história</h2>
+<p class="small muted">A força (★) compara o ATK médio do deck de cada duelista com o dos outros 39. Clique num duelista para ver as dicas.</p>
+{''.join(caps)}"""
+    return page(1, "Guia e detonado do Yu-Gi-Oh! Forbidden Memories (Mod 13) — dicas para cada duelista",
+                "Detonado do Yu-Gi-Oh! Forbidden Memories: ordem da história, como liberar o Seto 2nd, caminho do labirinto e dicas para vencer cada um dos 39 duelistas.",
+                "guia/index.html", "img/duelists/seto.jpg", body)
+
 def write(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, "w", encoding="utf-8", newline="\n").write(s)
 
 # limpa páginas antigas (nomes podem mudar)
-for folder in ("cartas", "duelistas"):
+for folder in ("cartas", "duelistas", "guia"):
     fp = os.path.join(ROOT, folder)
     if os.path.isdir(fp):
         for f in os.listdir(fp):
             if f.endswith(".html"): os.remove(os.path.join(fp, f))
 
-urls = ["", "cartas/index.html", "duelistas/index.html"]
+urls = ["", "cartas/index.html", "duelistas/index.html", "guia/index.html"]
 for c in D["cards"]: write(card_url(c), card_page(c)); urls.append(card_url(c))
 for d in D["duelists"]: write(duel_url(d), duel_page(d)); urls.append(duel_url(d))
 write("cartas/index.html", card_index())
 write("duelistas/index.html", duel_index())
+for d in D["duelists"]: write(guia_url(d), guia_page(d)); urls.append(guia_url(d))
+write("guia/index.html", guia_index())
 
 today = datetime.date.today().isoformat()
 write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

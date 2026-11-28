@@ -50,7 +50,7 @@ Observações:
    ```
    python tools/build_pages.py https://SEU-USUARIO.github.io/fm-drops
    ```
-   Isso gera 722 páginas de carta, 39 de duelista, os índices, `sitemap.xml`, `robots.txt` e as tags de compartilhamento.
+   Isso gera 722 páginas de carta, 39 de duelista, 39 do guia (textos em `data/guia.json`), os índices, `sitemap.xml`, `robots.txt` e as tags de compartilhamento.
    **Não publique com `SEU-USUARIO` no endereço** — o Google usaria o endereço errado.
 3. Envie o conteúdo desta pasta para a branch `main` (pelo GitHub Desktop é o mais fácil: são ~2.200 arquivos).
 4. No repositório: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)`** → Save.

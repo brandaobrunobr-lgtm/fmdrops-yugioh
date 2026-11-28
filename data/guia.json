@@ -1,0 +1,200 @@
+{
+ "_sobre": "Textos do Guia do jogo, usados pelo app (assets/guia.js) e pelas páginas estáticas (tools/build_pages.py). Links: {guia:ID} = página do guia do duelista ID; {guia} = início do guia; {app:rota} = tela do app (ex.: {app:fusoes}). {campos} = lista dos campos e tipos.",
+ "capitulos": [
+  {
+   "t": "Prólogo: Egito antigo",
+   "ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "txt": "O começo da história. Os decks são fracos e o seu deck inicial dá conta. Aproveite para aprender a fazer fusões e a escolher a estrela guardiã. Heishin, no fim do prólogo, é bem mais forte que os outros."
+  },
+  {
+   "t": "O torneio no presente",
+   "ids": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17
+   ],
+   "txt": "Você enfrenta os duelistas do torneio em sequência, e o nível sobe muito perto de Pegasus, Isis e Kaiba. Os duelistas vencidos ficam no Duelo Livre: se travar, volte e farme cartas melhores antes de seguir."
+  },
+  {
+   "t": "De volta ao Egito",
+   "ids": [
+    18,
+    19,
+    20
+   ],
+   "txt": "De volta ao passado, com oponentes já bem mais fortes que no prólogo. É uma boa hora para reforçar o deck com os drops do torneio."
+  },
+  {
+   "t": "Os santuários dos magos",
+   "ids": [
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32
+   ],
+   "quadros": [
+    "seto2",
+    "labirinto"
+   ],
+   "txt": "Cada santuário tem um Mago e um Alto Mago. Muitos deles jogam com um campo que fortalece os próprios monstros, então confira na página de cada um qual campo ele usa e quais tipos ficam mais fortes. No meio dos santuários acontece o resgate da Teana, a única chance de duelar com o Seto 2nd (veja o quadro abaixo)."
+  },
+  {
+   "t": "A reta final",
+   "ids": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38
+   ],
+   "txt": "Os decks mais fortes do jogo, cheios de monstros de 2.500 ATK ou mais. Chegue aqui com fusões fortes, equipamentos e mágicas de remoção."
+  },
+  {
+   "t": "Extra",
+   "ids": [
+    39
+   ],
+   "txt": "Duelista extra, fora da história principal."
+  }
+ ],
+ "quadros": {
+  "seto2": {
+   "ids": [
+    22,
+    24,
+    26,
+    28,
+    30,
+    31,
+    32
+   ],
+   "titulo": "Como duelar contra o Seto 2nd",
+   "html": "<p>O Seto 2nd aparece uma vez só na história, e muita gente perde esse duelo sem saber.</p><ol class=\"gd-ul\"><li>Vença <b>2 dos 5 Altos Magos</b> (Secmeton, Anubisius, Atenza, Martis e Kepura). <b>Não vença todos ainda.</b></li><li>Volte à arena de duelos. O <b>Jono</b> avisa que os magos levaram a <b>Teana</b> e leva você até o santuário onde ela está.</li><li>Vença o <b>Labyrinth Mage</b> e atravesse o labirinto pelo caminho <b>direita, direita, esquerda, direita</b>. Errar uma curva faz você duelar de novo contra outro Labyrinth Mage (<a href=\"{guia:31}\">veja o quadro do labirinto</a>).</li><li>No fim do labirinto o <b>Seto 2nd</b> espera você. Ao vencê-lo, a Teana é libertada e ele também fica liberado no Duelo Livre.</li></ol><p class=\"small\"><b>Atenção:</b> se você vencer os 5 Altos Magos antes de resgatar a Teana, o resgate pula direto para o final da história, sem o Seto 2nd. Aí ele só fica disponível no Duelo Livre depois de terminar o jogo e recomeçar a história.</p><p class=\"small muted\" style=\"margin:0\">Segundo guias da comunidade; o Mod 13 não muda a história.</p>"
+  },
+  "labirinto": {
+   "ids": [
+    31,
+    32
+   ],
+   "titulo": "Como passar do labirinto do Labyrinth Mage",
+   "html": "<p>Depois do primeiro duelo contra o Labyrinth Mage, o labirinto pede que você escolha o caminho em cada bifurcação. Cada curva errada leva a <b>mais um duelo contra o Labyrinth Mage</b>, e é por isso que parece que o jogo \"volta para o duelo\".</p><p class=\"gd-path\">➡️ direita &nbsp;→&nbsp; ➡️ direita &nbsp;→&nbsp; ⬅️ esquerda &nbsp;→&nbsp; ➡️ direita</p><p>Seguindo essa ordem, você enfrenta o Labyrinth Mage <b>uma vez só</b> e chega até o Seto 2nd e a Teana.</p><p class=\"small\"><b>Para vencer o Labyrinth Mage:</b> o deck dele tem muitas armadilhas (Acid Trap Hole, Reverse Trap, Fake Trap), monstros de DEF alta e até <b>Gate Guardian</b> (3.750 ATK). Se ele tiver carta virada na fila de mágicas, ataque primeiro com um monstro mais fraco para gastar a armadilha. Veja a <a href=\"{guia:31}\">página dele no guia</a> para as outras dicas.</p><p class=\"small muted\" style=\"margin:0\">Caminho segundo guias da comunidade (Yu-Gi-Oh! Wiki).</p>"
+  }
+ },
+ "gerais": [
+  {
+   "t": "Fusões",
+   "html": "<p>Juntar duas cartas da mão (ou da mão com o campo) cria um monstro mais forte. Fusão é a forma mais rápida de ter ATK alto no começo. Veja as combinações em <a href=\"{app:fusoes}\">Fusões</a>; ali o filtro \"posso fazer\" mostra as que a sua coleção já permite.</p>"
+  },
+  {
+   "t": "Estrelas guardiãs",
+   "html": "<p>Cada monstro escolhe 1 de 2 estrelas ao entrar. Se a sua vence a do oponente, ganha +500 de ATK/DEF na batalha.</p><p class=\"small\"><b>Sol</b> → Lua → Vênus → Mercúrio → Sol<br><b>Marte</b> → Júpiter → Saturno → Urano → Plutão → Netuno → Marte</p><p class=\"small muted\">A seta significa \"vence\". Na página de cada duelista o guia diz qual estrela escolher.</p>"
+  },
+  {
+   "t": "Campos",
+   "html": "<p>As mágicas de campo fortalecem alguns tipos de monstro:</p><p class=\"small\">{campos}</p><p class=\"small muted\">Um campo novo substitui o anterior. Use isso contra quem joga com campo.</p>"
+  },
+  {
+   "t": "Ranks e drops",
+   "html": "<p>Ao vencer, você ganha 1 carta sorteada do pool do seu rank: <span class=\"rank pow\">S/A-POW</span> vencendo rápido e no ataque, <span class=\"rank tec\">S/A-TEC</span> vencendo com mágicas, armadilhas e defesa, <span class=\"rank bcd\">B/C/D</span> nos ranks baixos.</p><p class=\"small muted\">Cada duelista tem a lista do que dropa em cada rank em <a href=\"{app:duelistas}\">Duelistas</a>.</p>"
+  },
+  {
+   "t": "Starchips e senhas",
+   "html": "<p>Cada vitória dá starchips. Com eles você compra cartas pela senha na loja do jogo. A página de cada carta mostra a senha e quanto custa.</p>"
+  },
+  {
+   "t": "Travou num duelista?",
+   "html": "<p>Volte ao Duelo Livre e farme os duelistas que já venceu. O <a href=\"{app:farm}\">Farm</a> mostra onde é mais fácil conseguir as cartas que você quer. Monte o deck com os monstros mais fortes e as melhores fusões, e deixe de fora os fracos que não fundem com nada.</p>"
+  }
+ ],
+ "campos": {
+  "330": [
+   "Insect",
+   "Beast",
+   "Plant",
+   "Beast-Warrior"
+  ],
+  "331": [
+   "Zombie",
+   "Dinosaur",
+   "Rock"
+  ],
+  "332": [
+   "Dragon",
+   "Winged Beast",
+   "Thunder"
+  ],
+  "333": [
+   "Warrior",
+   "Beast-Warrior"
+  ],
+  "334": [
+   "Aqua",
+   "Sea Serpent",
+   "Fish"
+  ],
+  "335": [
+   "Fiend",
+   "Spellcaster"
+  ]
+ },
+ "perigos": {
+  "337": "destrói todos os seus monstros. Não coloque todos os monstros fortes no campo de uma vez.",
+  "336": "destrói todos os monstros do campo, dos dois lados.",
+  "661": "destrói os seus monstros de ATK alto. Guarde um monstro forte na mão como reserva.",
+  "348": "impede você de atacar por alguns turnos. Fique com monstros em defesa até passar.",
+  "672": "destrói as suas mágicas e armadilhas viradas no campo.",
+  "320": "coloca o seu monstro em posição de ataque, mesmo se estiver em defesa.",
+  "329": "enfraquece os seus dragões. Se ele tiver essa carta, não dependa só de dragões.",
+  "350": "vira os seus monstros para cima, revelando o que estava em defesa.",
+  "343": "tira pontos de vida direto.",
+  "344": "tira pontos de vida direto.",
+  "345": "tira pontos de vida direto.",
+  "346": "tira pontos de vida direto.",
+  "347": "tira pontos de vida direto.",
+  "342": "recupera pontos de vida dele, o que deixa o duelo mais longo."
+ },
+ "armadilha": "armadilha que reage ao seu ataque. Se ele tiver uma carta virada na fila de mágicas, ataque primeiro com o monstro mais fraco.",
+ "equipamento": "equipamento que aumenta o ATK dos monstros dele.",
+ "cartas_chave": [
+  337,
+  336,
+  661,
+  672,
+  348,
+  657,
+  685,
+  686
+ ],
+ "titulos": {
+  "32": "Seto 2nd: como liberar e vencer no Yu-Gi-Oh! Forbidden Memories",
+  "31": "Labyrinth Mage: caminho do labirinto e como vencer no Forbidden Memories"
+ },
+ "descricoes": {
+  "32": "Como duelar contra o Seto 2nd no Yu-Gi-Oh! Forbidden Memories: vença só 2 dos 5 Altos Magos, resgate a Teana e passe pelo labirinto (direita, direita, esquerda, direita). Dicas para vencer e drops.",
+  "31": "Caminho certo do labirinto do Labyrinth Mage no Forbidden Memories (direita, direita, esquerda, direita), por que o jogo volta para o duelo e como vencer o deck dele."
+ }
+}

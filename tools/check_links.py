@@ -3,7 +3,7 @@ import os, re, glob
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 bad, n = set(), 0
 pat = re.compile(r'(?:href|src)="([^"#:]+?)(?:#[^"]*)?"')
-for f in glob.glob(root + "/cartas/*.html") + glob.glob(root + "/duelistas/*.html") + [root + "/index.html"]:
+for f in glob.glob(root + "/cartas/*.html") + glob.glob(root + "/duelistas/*.html") + glob.glob(root + "/guia/*.html") + [root + "/index.html"]:
     s = open(f, encoding="utf-8").read(); n += 1
     for u in pat.findall(s):
         if "${" in u: continue
