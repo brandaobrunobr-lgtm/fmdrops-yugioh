@@ -1,0 +1,32 @@
+# "Despertador" do Supabase: projetos grátis pausam após 7 dias sem acesso.
+# A cada 3 dias faz uma leitura pública (a mesma do ranking do site) para manter o projeto ativo.
+# Usa só a chave pública (publishable), que já está em assets/config.js. Nunca coloque aqui a service_role.
+# Se falhar (ex.: projeto já pausado), o GitHub avisa por e-mail: reative o projeto no painel do Supabase.
+name: Supabase keepalive
+
+on:
+  schedule:
+    - cron: "17 9 */3 * *"   # 06:17 (Brasília) a cada 3 dias
+  workflow_dispatch:          # botão "Run workflow" para testar na hora
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ler o ranking público
+        env:
+          SB_URL: https://itsnqtojjsvktvadeheh.supabase.co
+          SB_KEY: sb_publishable_Ellq-y_8-ajhlCc9jUzs6Q_Kuh_dWr2
+        run: |
+          code=$(curl -s -o resp.json -w "%{http_code}" --retry 3 --retry-delay 20 \
+            -X POST "$SB_URL/rest/v1/rpc/leaderboard" \
+            -H "apikey: $SB_KEY" -H "Content-Type: application/json" -d '{"max_rows":1}')
+          echo "HTTP $code"
+          if [ "$code" != "200" ]; then
+            echo "::error::Supabase não respondeu (HTTP $code). O projeto pode estar pausado: reative em supabase.com/dashboard."
+            exit 1
+          fi
