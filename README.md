@@ -28,8 +28,8 @@ Teste o QR com o app do seu banco antes de divulgar.
 2. No projeto: **SQL Editor → New query**, cole todo o conteúdo de `supabase/schema.sql` e clique **Run**.
    (Cria as tabelas, as regras de segurança, as funções do ranking e o ATK/DEF das 722 cartas.)
 3. **Authentication → URL Configuration**:
-   - *Site URL*: `https://brandaobrunobr-lgtm.github.io/fmdrops-yugioh/`
-   - *Redirect URLs*: adicione o mesmo endereço.
+   - *Site URL*: `https://fmdrops.com.br/`
+   - *Redirect URLs*: `https://fmdrops.com.br/**` e `https://brandaobrunobr-lgtm.github.io/fmdrops-yugioh/**` (endereço antigo, redireciona).
 4. **Project Settings → API**: copie a **Project URL** e a chave **publishable** (ou *anon public*) para `assets/config.js` (bloco `supabase`).
    **Nunca** use a chave `service_role` no site.
 5. Publique de novo. O botão **Entrar** e o **Ranking** passam a funcionar.
@@ -45,10 +45,10 @@ Observações:
 - Para regerar as fusões a partir da ISO: `python tools/extract_fusions.py "CAMINHO/Yu-Gi-Oh! Forbidden Memories (PT-BR).bin" mod13 --original fusions.json --confirm fusions2.js` (referências do jogo original: fusions.json do sg4e/YGOFM-gamedata e outra base pública; só entram no comparativo as diferenças que as duas confirmam).
 
 ## Publicar no GitHub Pages
-1. Repositório: https://github.com/brandaobrunobr-lgtm/fmdrops-yugioh (site: https://brandaobrunobr-lgtm.github.io/fmdrops-yugioh/).
-2. **Antes de enviar**, gere as páginas com o endereço final do site (troque `SEU-USUARIO` e `fm-drops`):
+1. Repositório: https://github.com/brandaobrunobr-lgtm/fmdrops-yugioh (site: https://fmdrops.com.br/ — domínio próprio via arquivo `CNAME`; o endereço github.io redireciona para ele).
+2. **Antes de enviar**, gere as páginas com o endereço final do site (o domínio do site):
    ```
-   python tools/build_pages.py https://SEU-USUARIO.github.io/fm-drops
+   python tools/build_pages.py https://fmdrops.com.br
    ```
    Isso gera 722 páginas de carta, 39 de duelista, 39 do guia (textos em `data/guia.json`), os índices, `sitemap.xml`, `robots.txt` e as tags de compartilhamento.
    **Não publique com `SEU-USUARIO` no endereço** — o Google usaria o endereço errado.
